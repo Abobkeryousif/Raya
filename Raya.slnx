@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Raya.API/Raya.API.csproj" />
+  <Project Path="Raya.Application/Raya.Application.csproj" Id="4a4d5a72-89ba-47c1-95b1-063c7fb0aed3" />
+  <Project Path="Raya.Core/Raya.Core.csproj" Id="9fd58c5f-01c9-459e-aa5e-4bcfd599eca5" />
+  <Project Path="Raya.Infrastructure/Raya.Infrastructure.csproj" Id="ae06e9b7-9192-4d1f-a54b-2aa6ed69fa4d" />
+</Solution>
