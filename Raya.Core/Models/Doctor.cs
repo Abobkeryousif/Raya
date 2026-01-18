@@ -4,7 +4,7 @@
     {
         public int Id { get; set; }
         public string fullName { get; set; }
-        public string Spacialty  { get; set; }
+        public string Specialty { get; set; }
         public string phoneNumber { get; set; }
         public TimeSpan WorkStartTime { get; set; }
         public TimeSpan WorkEndTime { get; set; }
