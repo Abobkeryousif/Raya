@@ -1,3 +1,7 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -12,7 +16,6 @@ builder.Services.InfrastructureReigster(builder.Configuration);
 //fluent Valdation Reigster
 builder.Services.AddControllers()
     .AddFluentValidation(fv=> fv.RegisterValidatorsFromAssemblyContaining<UserDtoValidator>());
-
 
 var app = builder.Build();
 

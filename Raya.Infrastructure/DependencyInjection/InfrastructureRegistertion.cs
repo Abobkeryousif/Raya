@@ -1,4 +1,6 @@
-﻿namespace Raya.Infrastructure.DependencyInjection
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+
+namespace Raya.Infrastructure.DependencyInjection
 {
     public static class InfrastructureRegistertion
     {
@@ -11,6 +13,43 @@
             });
 
             services.AddScoped<IUnitofwork , Unitofwork>();
+            services.AddScoped<ITokenServices , TokenServices>();
+
+
+            //Token Settings
+            services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultSignInScheme = JwtBearerDefaults.AuthenticationScheme;
+            }).AddCookie()
+                        .AddJwtBearer(opt =>
+                        {
+                            opt.TokenValidationParameters = new TokenValidationParameters
+                            {
+                                ValidateIssuer = true,
+                                ValidateAudience = true,
+                                ValidateLifetime = true,
+                                ValidateIssuerSigningKey = true,
+                                ValidIssuer = configuration["JWT:Issuer"],
+                                ValidAudience = configuration["JWT:Audience"],
+                                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["JWT:Key"]!))
+                            };
+
+                            opt.Events = new JwtBearerEvents
+                            {
+                                OnMessageReceived = context =>
+                                {
+                                    var token = context.Request.Cookies["ACCESS_TOKEN"];
+                                    if (!string.IsNullOrEmpty(token))
+                                    {
+                                        context.Token = token;
+                                    }
+                                    return Task.CompletedTask;
+                                }
+                            };
+                        });
+
 
             return services;
         }

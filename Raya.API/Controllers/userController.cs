@@ -1,4 +1,6 @@
-﻿namespace Raya.API.Controllers
+﻿using System.Threading.Tasks;
+
+namespace Raya.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -28,13 +30,27 @@
             return Ok("Data updated successfley!");
         }
 
-        [HttpDelete("{id}")]
-        public IActionResult DeleteUser(int id)
+        [HttpDelete("{id:int}")]
+        public async Task<IActionResult> DeleteUser(int id)
         {
-            _unitofwork.UserRepository.DeleteUser(id);
+           await _unitofwork.UserRepository.DeleteUser(id);
             return Ok($"user deleted successfly");
         }
-            
+
+        [HttpPatch("{userId:int}")]
+        public IActionResult PatchUserRole(int userId, string userRole)
+        {
+            _unitofwork.UserRepository.ApplyRoleForUser(userId, userRole);
+            return Ok("Role Applied Successfy!");
+        }
+
+        [HttpPost("login")]
+        public async Task<IActionResult> LoginAsync(LoginDto loginDto)
+        {
+            var loginUser = await _unitofwork.UserRepository.UserLoginAsync(loginDto);
+            return Ok($"Welcome back!");
+        }
+
 
     }
 }

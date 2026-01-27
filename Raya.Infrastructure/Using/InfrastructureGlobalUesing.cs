@@ -8,4 +8,8 @@ global using Raya.Application.Interfaces;
 global using System.Linq.Expressions;
 global using Microsoft.Extensions.Configuration;
 global using Raya.Infrastructure.Implemention;
-
+global using Microsoft.AspNetCore.Http;
+global using Microsoft.IdentityModel.Tokens;
+global using System.IdentityModel.Tokens.Jwt;
+global using System.Security.Claims;
+global using System.Text;

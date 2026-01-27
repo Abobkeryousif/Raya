@@ -20,6 +20,9 @@
             builder.Property(e => e.Email)
                 .IsRequired()
                 .HasMaxLength(30);
+
+            builder.Property(r => r.Role)
+                .HasMaxLength(30);
         }
     }
 }
