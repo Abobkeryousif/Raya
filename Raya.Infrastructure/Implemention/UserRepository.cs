@@ -3,21 +3,39 @@
     public class UserRepository : IUserRepository
     {
         private readonly ApplicationDbContaxt _contaxt;
-        public UserRepository(ApplicationDbContaxt contaxt)
+        private readonly ITokenServices _tokenServices;
+        public UserRepository(ApplicationDbContaxt contaxt, ITokenServices tokenServices)
         {
             _contaxt = contaxt;
+            _tokenServices = tokenServices;
         }
 
-        public string DeleteUser(int id)
+        public void ApplyRoleForUser(int userId, string userRole)
         {
-            var deletedUser = _contaxt.User.Find(id);
+            //roles opration
+            var userUpdatedRoles = _contaxt.User.FirstOrDefault(i => i.Id == userId);
+            if (userUpdatedRoles == null)
+                throw new NullReferenceException($"not found with id: {userId}");
+
+            var allowedUserRole = new []{"ADMIN", "MANGER", "RECEPTION" };
+              if (!allowedUserRole.Contains(userRole.ToUpper()))
+                {
+                     throw new ArgumentException("Invalid Role! This Only Valid Roles: Admin , Manger , Reception");
+                }
+            
+            userUpdatedRoles.Role = userRole.ToUpper();
+            _contaxt.User.Update(userUpdatedRoles);
+            _contaxt.SaveChanges();
+        }
+
+        public async Task DeleteUser(int id)
+        {
+            var deletedUser = await _contaxt.User.FirstOrDefaultAsync(i=> i.Id == id);
             if (deletedUser == null)
                 throw new ArgumentNullException($"not found with id: {id}");
 
             _contaxt.User.Remove(deletedUser);
-            _contaxt.SaveChanges();
-
-            return $"User Deleted Successfly {deletedUser.Username}";
+            await _contaxt.SaveChangesAsync();
         }
 
         public async Task<List<GetUserDto>> GetUsersAsync()
@@ -51,6 +69,23 @@
 
             _contaxt.User.Update(updateUser);
             await _contaxt.SaveChangesAsync();
+        }
+
+        public async Task<string> UserLoginAsync(LoginDto loginDto)
+        {
+            var loginUser = await _contaxt.User.FirstOrDefaultAsync(e=> e.Email == loginDto.email);
+            if (loginUser == null)
+                throw new ArgumentException ($"Invalid Email Or Password");
+
+            var verifiyPassword = BCrypt.Net.BCrypt.Verify(loginDto.password,loginUser.Password);
+            if(! verifiyPassword)
+                throw new ArgumentException($"Invalid Email Or Password");
+
+            var jwtToken = _tokenServices.GenerateToken(loginUser);
+            _tokenServices.WriteTokenAtHttpOnlyCookie("ACCESS_TOKEN",jwtToken,DateTime.UtcNow.AddMinutes(15));
+
+            return $"Welcome Back: {loginUser.Username}";
+
         }
 
         public async Task<string> UserRegiater(UserDto userDto)
