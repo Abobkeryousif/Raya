@@ -10,6 +10,13 @@
                 .IsRequired()
                 .HasMaxLength(30);
 
+            builder.Property(l => l.Location)
+                .HasMaxLength(30);
+
+            builder.Property(p => p.Phone)
+                .IsRequired()
+                .HasMaxLength(15);
+
             builder.Property(e => e.Email)
                 .IsRequired()
                 .HasMaxLength(30);

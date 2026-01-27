@@ -1,6 +1,4 @@
-﻿using Microsoft.Extensions.Configuration;
-
-namespace Raya.Infrastructure.DependencyInjection
+﻿namespace Raya.Infrastructure.DependencyInjection
 {
     public static class InfrastructureRegistertion
     {
@@ -11,6 +9,8 @@ namespace Raya.Infrastructure.DependencyInjection
             {
                 option.UseSqlServer(configuration.GetConnectionString("Default"));  
             });
+
+            services.AddScoped<IUnitofwork , Unitofwork>();
 
             return services;
         }
