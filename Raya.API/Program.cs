@@ -1,5 +1,3 @@
-using Raya.Infrastructure.DependencyInjection;
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -10,6 +8,12 @@ builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.InfrastructureReigster(builder.Configuration);
+
+//fluent Valdation Reigster
+builder.Services.AddControllers()
+    .AddFluentValidation(fv=> fv.RegisterValidatorsFromAssemblyContaining<UserDtoValidator>());
+
+
 var app = builder.Build();
 
 
