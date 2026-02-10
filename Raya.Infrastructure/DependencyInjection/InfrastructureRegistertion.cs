@@ -50,7 +50,6 @@ namespace Raya.Infrastructure.DependencyInjection
                             };
                         });
 
-
             return services;
         }
     }
