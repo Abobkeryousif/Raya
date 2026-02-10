@@ -54,7 +54,7 @@ namespace Raya.Infrastructure.Migrations
 
                     b.HasIndex("PatientId");
 
-                    b.ToTable("Appointments", (string)null);
+                    b.ToTable("Appointments");
                 });
 
             modelBuilder.Entity("Raya.Core.Models.Doctor", b =>
@@ -91,7 +91,7 @@ namespace Raya.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Doctors", (string)null);
+                    b.ToTable("Doctors");
                 });
 
             modelBuilder.Entity("Raya.Core.Models.MedicalRecord", b =>
@@ -122,7 +122,7 @@ namespace Raya.Infrastructure.Migrations
 
                     b.HasIndex("PatientId");
 
-                    b.ToTable("MedicalRecords", (string)null);
+                    b.ToTable("MedicalRecords");
                 });
 
             modelBuilder.Entity("Raya.Core.Models.Patient", b =>
@@ -155,7 +155,7 @@ namespace Raya.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Patients", (string)null);
+                    b.ToTable("Patients");
                 });
 
             modelBuilder.Entity("Raya.Core.Models.Prescription", b =>
@@ -185,7 +185,7 @@ namespace Raya.Infrastructure.Migrations
 
                     b.HasIndex("MedicalRecordId");
 
-                    b.ToTable("Prescriptions", (string)null);
+                    b.ToTable("Prescriptions");
                 });
 
             modelBuilder.Entity("Raya.Core.Models.User", b =>
@@ -214,7 +214,7 @@ namespace Raya.Infrastructure.Migrations
                         .HasMaxLength(15)
                         .HasColumnType("nvarchar(15)");
 
-                    b.PrimitiveCollection<string>("Role")
+                    b.Property<string>("Role")
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
@@ -225,7 +225,7 @@ namespace Raya.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("User", (string)null);
+                    b.ToTable("User");
                 });
 
             modelBuilder.Entity("Raya.Core.Models.Appointment", b =>
