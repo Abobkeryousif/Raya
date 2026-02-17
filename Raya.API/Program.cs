@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using Raya.Core.Common;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,6 +13,8 @@ builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.InfrastructureReigster(builder.Configuration);
+
+builder.Services.Configure<MailSetting>(builder.Configuration.GetSection("MailSetting"));
 
 //fluent Valdation Reigster
 builder.Services.AddControllers()

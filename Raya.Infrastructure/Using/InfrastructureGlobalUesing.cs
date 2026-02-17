@@ -13,3 +13,8 @@ global using Microsoft.IdentityModel.Tokens;
 global using System.IdentityModel.Tokens.Jwt;
 global using System.Security.Claims;
 global using System.Text;
+global using Raya.Application.Services;
+global using MailKit.Net.Smtp;
+global using Microsoft.Extensions.Options;
+global using MimeKit;
+global using Raya.Core.Common;

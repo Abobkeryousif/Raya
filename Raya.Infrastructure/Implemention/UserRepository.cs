@@ -102,7 +102,9 @@
                 Phone = userDto.Phone,
                 Location = userDto.Location,
                 Password = EncriptedPassword,
+                Role = "RECEPTION"
             };
+
 
             await _contaxt.AddAsync(user);
             await _contaxt.SaveChangesAsync();
