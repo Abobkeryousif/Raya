@@ -14,6 +14,7 @@ namespace Raya.Infrastructure.DependencyInjection
 
             services.AddScoped<IUnitofwork , Unitofwork>();
             services.AddScoped<ITokenServices , TokenServices>();
+            services.AddScoped<ISendEmailService, SendEmailService>();
 
 
             //Token Settings
